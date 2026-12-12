@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Kreaverse</title>
+<meta name="claude:search" content="Portal game dengan daftar game, pencarian, profil avatar robot, dan formulir untuk menambahkan game HTML buatan sendiri. Game dimainkan langsung di halaman.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#000;--card:#161616;--ink:#fff;color-scheme:dark}
+:root{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+#hero{border-radius:22px;padding:22px 18px;margin-bottom:14px;background:#111;border:1px solid #333;text-align:center;color:#fff}
+#hero h1{font-size:32px;margin:0}#hero p{margin:6px 0 0}
+.g{box-shadow:0 5px 0 #0003}.g button.go:active{transform:scale(.95)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}header h1{margin:0}h2{font-size:20px}
+.who{display:flex;gap:12px;align-items:center;font-size:20px}.av{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px}
+.row{display:flex;gap:8px;overflow-x:auto;justify-content:center;margin-bottom:10px}.row button.on{background:#ffcf3f;color:#17324d}button:disabled{opacity:.4}
+#stage{border-radius:22px;margin-bottom:10px;text-align:center}#stage svg{height:300px;max-width:100%}
+#cats{justify-content:flex-start}#items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{display:grid;gap:4px;justify-items:center;padding:8px}.pic svg{height:100%}.pic{width:100%;height:64px;border-radius:10px;display:grid;place-items:center;font-size:30px;background:#2a2a2a}
+.brand{display:flex;gap:10px;align-items:center}.brand img{width:48px}.brand h1{margin:0;line-height:1}.brand span{color:#4ce1ff}.brand small{font-size:9px;letter-spacing:2px;opacity:.7}
+.m{display:block;width:100%;text-align:left;margin-bottom:8px;padding:15px}
+#info{margin-bottom:8px;padding:0 4px}
+main{max-width:720px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 90px}
+h1{margin:0 0 12px}
+input,textarea,select{box-sizing:border-box;width:100%;padding:12px;margin:0 0 10px;border:2px solid #8884;border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+button{font:600 15px system-ui,sans-serif;border:0;border-radius:12px;padding:11px 14px;background:var(--card);color:var(--ink)}
+button.go{background:#ffcf3f;color:#17324d}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.g{background:var(--card);border-radius:18px;padding:10px;display:grid;gap:8px}
+.t{height:90px;border-radius:12px;display:grid;place-items:center;font-size:40px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button.on{background:#ffcf3f;color:#17324d}
+[hidden]{display:none!important}
+#play{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+iframe{flex:1;border:0;width:100%;background:#fff}
+#bot{width:120px;height:120px;border-radius:50%;margin:10px auto;position:relative}
+#bot::after{content:"• •";position:absolute;left:20px;right:20px;top:30px;height:50px;border-radius:30px;background:#17324d;color:#8ff7ff;font-size:34px;text-align:center}
+#cols{display:flex;gap:12px;justify-content:center}#info .g{margin-bottom:8px}.log{height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0;padding:8px;background:#0c0c0c;border-radius:12px}.bub{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--card);align-self:flex-start;overflow-wrap:anywhere}.bub.me{align-self:flex-end;background:#ffcf3f;color:#17324d}
+#welcome{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;padding:20px;overflow:auto}.wbox{width:100%;max-width:380px;text-align:center}.wbox img{width:84px}.wbox h1{font-size:40px;margin:6px 0}.wbox h1 span{color:#4ce1ff}.wbox button{width:100%;padding:15px;margin-bottom:10px;font-size:17px}.wbox label{display:block;text-align:left;margin:10px 0 4px}.wbox .back{width:auto;background:none;font-size:22px;float:left;padding:4px 10px;margin:0}.wbox .err{color:#ff8f8f;min-height:1.2em}.wbox .chk{display:flex;gap:8px;align-items:flex-start;text-align:left;margin:8px 0}.wbox .chk input{width:auto;margin:4px 0 0}.wbox small{opacity:.7;display:block;margin-top:8px}
+body{background:radial-gradient(90% 40% at 10% 0%,#3a1c8a66,transparent 70%),radial-gradient(80% 40% at 100% 25%,#0b5a7a55,transparent 70%);background-color:#000;background-repeat:no-repeat;background-attachment:fixed}
+.g{border:1px solid #ffffff14;background:linear-gradient(160deg,#1e1e24,#141418)}nav{background:#161616d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #ffffff14}
+#welcome{background:radial-gradient(120% 70% at 50% 0%,#4a22b8 0%,#16093a 45%,#000 82%)}
+#wbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wt{position:absolute;bottom:-140px;display:grid;place-items:center;border-radius:22px;opacity:.36;box-shadow:0 10px 30px #0009,inset 0 0 0 1px #ffffff33;animation:fl linear infinite;will-change:transform}
+@keyframes fl{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-135vh) rotate(calc(var(--r) + 30deg))}}
+#wglow{position:absolute;left:50%;top:6%;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,#4ce1ff66,#8b6cf033 45%,transparent 70%);animation:pulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#wbg::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 55%,#000a,transparent 75%)}
+.wbox{position:relative;z-index:1}.wbox img{animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 18px #4ce1ff88)}
+.wbox h1{text-shadow:0 0 24px #4ce1ff99}.wbox p{opacity:.85}
+.wbox .go{background:linear-gradient(90deg,#ffcf3f,#ff9f3f);box-shadow:0 6px 26px #ffb53f66}
+.wbox button:not(.go):not(.back){background:#ffffff16;border:1px solid #ffffff55;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wbox input{background:#ffffff12;border-color:#ffffff33;backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.wt,#wglow,.wbox img{animation:none}}
+select{appearance:auto}
+.t{background-size:cover;background-position:center}.t,.g b{cursor:pointer}.g small{opacity:.7}
+#detail{position:fixed;inset:0;z-index:4;background:#000;overflow:auto;padding-top:env(safe-area-inset-top,0px)}
+.dwrap{max-width:720px;margin:auto;padding:0 14px 40px}
+.dhero{position:relative;height:230px;border-radius:0 0 26px 26px;background-size:cover;background-position:center;display:grid;place-items:center;font-size:96px;max-width:720px;margin:auto}
+.dhero button{position:absolute;top:12px;left:12px;background:#000a;color:#fff;font-size:20px;width:44px;height:44px;border-radius:50%;padding:0;backdrop-filter:blur(6px)}
+.shots{display:flex;gap:10px;overflow-x:auto;margin:10px 0}.shots img{height:150px;border-radius:12px;flex:none}
+.badges span{display:inline-block;padding:4px 11px;border-radius:99px;background:#ffffff1c;font-size:13px;margin:0 6px 6px 0}
+#detail h1{margin:14px 0 6px}#detail p{white-space:pre-wrap;line-height:1.5}#detail .big{width:100%;padding:16px;font-size:18px;margin:8px 0}
+.dico{position:absolute;left:16px;bottom:-30px;width:76px;height:76px;border-radius:18px;object-fit:cover;border:3px solid #000;background:#222}
+#cols button{width:44px;height:44px;border-radius:50%}
+</style></head><body><main>
+<section id="home"><header><div class="brand"><img src="data:image/png;base64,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" alt="Logo Kreaverse"><div><h1>Krea<span>verse</span></h1><small>BUAT • MAIN • BAGIKAN</small></div></div><button id="find">🔍 Cari</button></header>
+<input id="q" placeholder="Cari game" aria-label="Cari game" hidden>
+<h2>Teman</h2><button id="friend">＋ Tambah teman</button><p id="soon" role="status"></p>
+<h2 id="gt">Game</h2><p id="empty">Belum ada game.</p><div id="grid"></div></section>
+<section id="opt" hidden><h1>Pengaturan</h1><input id="nm" placeholder="Nama pemain" maxlength="20" aria-label="Nama pemain">
+<button class="m" data-m="fav">🔖 Favorit</button><button class="m" data-m="last">🕘 Lanjut Main</button><button class="m" data-m="friend">👥 Teman</button><button class="m" data-m="group">👪 Komunitas</button><button class="m" data-m="mail">✉️ Pesan</button><button class="m" data-m="help">🛡️ Bantuan &amp; Keamanan</button><button class="m" data-m="learn">🎓 Belajar</button><button class="m" data-m="cloud">☁️ Akun &amp; Cadangan</button><button class="m" data-m="server">🌐 Alamat server</button><div id="info" role="status"></div></section>
+<section id="chat" hidden><h1>Chat</h1><div id="cbox"></div></section>
+<section id="add" hidden><h1>Tambah game</h1><input id="n" placeholder="Nama game" maxlength="40">
+<input id="f" type="file" accept=".html,.htm" aria-label="File game HTML"><textarea id="c" rows="6" placeholder="Atau tempel kode HTML di sini"></textarea>
+<input id="gi" maxlength="4" placeholder="Ikon game (satu emoji, contoh 🚀)" aria-label="Ikon game"><select id="gc" aria-label="Kategori"><option>Aksi</option><option>Petualangan</option><option>Teka-teki</option><option>Balapan</option><option>Olahraga</option><option>Santai</option><option>Edukasi</option><option selected>Lainnya</option></select><textarea id="gd" rows="3" maxlength="500" placeholder="Deskripsi game (opsional)" aria-label="Deskripsi game"></textarea><label for="gii">Ikon game (gambar)</label><input id="gii" type="file" accept="image/*"><img id="giprev" alt="" hidden style="width:72px;height:72px;border-radius:16px;object-fit:cover;margin:0 0 10px"><label for="gs">Gambar preview (maks 3)</label><input id="gs" type="file" accept="image/*" multiple><div id="gprev" class="shots"></div>
+<button class="go" id="save">Simpan game</button><p id="msg" role="status"></p>
+<h2>Admin</h2><p>Terbitkan game ini supaya otomatis muncul di semua pemain (nama yang sama = memperbarui game lama).</p><input id="ac" type="password" placeholder="Kode admin" aria-label="Kode admin"><button class="go" id="pub">Terbitkan ke semua pemain</button><p id="pmsg" role="status"></p></section>
+</main>
+<div id="detail" hidden><div id="dhero" class="dhero"></div><div class="dwrap" id="dbody"></div></div>
+<div id="welcome" hidden><div id="wbg"><div id="wglow"></div></div><div class="wbox">
+<div id="w0"><img id="wlogo" alt="Logo Kreaverse"><h1>Krea<span>verse</span></h1><p>Buat, main, dan bagikan game.</p><br><button class="go" id="wnew">Buat Akun</button><button id="wsign">Masuk</button><small>Tanpa email dan tanpa nomor HP.</small></div>
+<div id="w1" hidden><button class="back" data-back aria-label="Kembali">✕</button><h2>Buat Akun</h2>
+<label for="wb">Tanggal lahir</label><input id="wb" type="date">
+<label for="wu1">Nama pengguna</label><input id="wu1" maxlength="20" placeholder="Jangan pakai nama asli" autocapitalize="none" autocomplete="username">
+<label for="wp1">Kata sandi</label><input id="wp1" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
+<label class="chk" id="wparent" hidden><input id="wpc" type="checkbox"><span>Orang tua atau wali saya mengizinkan saya membuat akun ini.</span></label>
+<p class="err" id="we1" role="alert"></p><button class="go" id="wgo1">Lanjut</button></div>
+<div id="w2" hidden><button class="back" data-back aria-label="Kembali">✕</button><h2>Masuk</h2>
+<label for="wu2">Nama pengguna</label><input id="wu2" autocapitalize="none" autocomplete="username">
+<label for="wp2">Kata sandi</label><input id="wp2" type="password" autocomplete="current-password">
+<p class="err" id="we2" role="alert"></p><button class="go" id="wgo2">Masuk</button></div>
+</div></div>
+<nav><button data-v="home" class="on">Beranda</button><button data-v="add" hidden>Tambah</button><button data-v="opt">Pengaturan</button><button data-v="chat">Chat</button></nav>
+<div id="play" hidden><button id="x">Keluar dari game</button><iframe id="fr" sandbox="allow-scripts" title="Game"></iframe></div>
+<script>
+const $=i=>document.getElementById(i);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let games=get('games',[]);
+function idb(v){return new Promise((ok,no)=>{const o=indexedDB.open('pulauhub',1);
+o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>no(o.error);
+o.onsuccess=()=>{const t=o.result.transaction('s',v?'readwrite':'readonly'),st=t.objectStore('s'),q=v?st.put(v,'games'):st.get('games');
+t.oncomplete=()=>{o.result.close();ok(q.result)};t.onabort=()=>no(t.error)}})}
+let why='';
+async function keep(){try{await idb(games);return true}catch(e){why=e&&e.name||'tidak dikenal';return set('games',games)}}
+const ready=idb().then(v=>{if(v){games=v;draw()}}).catch(()=>{});
+let view='';let official=get('official',[]);
+async function loadOfficial(){try{const n=(await api('/official')).games;if(JSON.stringify(n)!==JSON.stringify(official)){official=n;set('official',n);draw()}}catch(e){}}
+setInterval(()=>{if(!$('home').hidden&&!$('play').hidden===false&&!document.hidden)loadOfficial()},60000);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function draw(){const g=$('grid'),q=$('q').value.toLowerCase();g.textContent='';
+$('gt').textContent={fav:'Favorit',last:'Lanjut Main'}[view]||'Game';let shown=0;
+if(!view)official.filter(o=>o.name.toLowerCase().includes(q)).forEach((o,i)=>{shown++;const card=el('div','g'),t=el('div','t',(o.hi||o.n)?'':(o.icon||'⭐'));t.style.background=['#ffcf3f','#ff9f8f','#7fd4e8','#6fcf6a'][i%4];if(o.hi||o.n)t.style.backgroundImage='url("'+(o.hi?icoUrl('official',o):imgUrl('official',o))+'")';
+const p=el('button','go','Main');p.onclick=async()=>{p.textContent='Memuat...';try{$('fr').srcdoc=(await api('/official/'+o.id)).html;$('play').hidden=false;p.textContent='Main';api('/official/'+o.id+'/play',{method:'POST'}).catch(()=>{})}catch(e){p.textContent=e.message;setTimeout(()=>p.textContent='Main',2500)}};
+const ti=el('b','',o.name);t.onclick=ti.onclick=()=>openDetail(officialInfo(o));card.append(t,ti,el('small','','⭐ Resmi'+(o.cat?' • '+o.cat:'')),p);
+if(get('adm','')){const h=el('button','','Hapus (admin)');tap(h,'Yakin hapus untuk semua?',async()=>{try{await api('/admin/official/'+o.id,{method:'DELETE',admin:get('adm','')});loadOfficial()}catch(e){h.textContent=e.message}});card.append(h)}
+g.append(card)});
+games.map((a,i)=>[a,i]).sort((x,y)=>view==='last'?y[0].t-x[0].t:0).forEach(([a,i])=>{if(!a.n.toLowerCase().includes(q)||(view==='fav'&&!a.fav)||(view==='last'&&!a.t))return;shown++;
+const card=el('div','g'),t=el('div','t',(a.ii||(a.s&&a.s[0]))?'':(a.i||'🎮'));t.style.background=['#7fd4e8','#8b6cf0','#6fcf6a','#ff9f8f'][i%4];if(a.ii||(a.s&&a.s[0]))t.style.backgroundImage='url("'+(a.ii||a.s[0])+'")';
+const p=el('button','go','Main');p.onclick=()=>{$('fr').srcdoc=a.h;$('play').hidden=false;a.t=Date.now();keep()};
+const star=el('button','',a.fav?'★ Favorit':'☆ Favorit');star.onclick=()=>{a.fav=!a.fav;keep();draw()};
+const ti=el('b','',a.n);t.onclick=ti.onclick=()=>openDetail(localInfo(a));card.append(t,ti,...(a.c?[el('small','',a.c)]:[]),p,star);
+{const h=el('button','','Hapus');h.onclick=()=>{if(h.textContent==='Hapus'){h.textContent='Yakin hapus?';return}games.splice(i,1);keep();draw()};card.append(h)}
+{const s=el('button','','Bagikan');s.onclick=async()=>{if(s.textContent==='Bagikan'){s.textContent='Yakin? Semua pemain bisa melihat';return}s.disabled=true;try{await acct();await api('/community',{method:'POST',body:{name:a.n,html:a.h,desc:a.d,cat:a.c,icon:a.i,shots:a.s,iconimg:a.ii}});s.textContent='✓ Dibagikan'}catch(e){s.textContent=e.message;s.disabled=false}};card.append(s)}
+g.append(card)});$('empty').hidden=shown>0;$('empty').textContent=view?'Belum ada game di daftar ini.':'Belum ada game.'}
+$('ac').value=get('adm','');$('ac').oninput=e=>set('adm',e.target.value.trim());
+$('pub').onclick=async()=>{const n=$('n').value.trim(),h=$('c').value,m=$('pmsg');if(!n||!h.trim()){m.textContent='Isi nama game dan pilih file atau tempel kodenya.';return}
+try{const r=await api('/admin/official',{method:'POST',admin:get('adm',''),body:{name:n,html:h,...meta()}});m.textContent=r.updated?'Game resmi diperbarui. Semua pemain langsung dapat versi baru.':'Game diterbitkan. Semua pemain langsung bisa memainkannya.';loadOfficial()}catch(e){m.textContent=e.message}};
+$('q').oninput=draw;$('x').onclick=()=>{$('play').hidden=true;$('fr').srcdoc=''};
+$('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('c').value=await f.text();if(!$('n').value)$('n').value=f.name.replace(/\.html?$/i,'')};
+$('save').onclick=async()=>{const n=$('n').value.trim(),h=$('c').value;if(!n||!h.trim()){$('msg').textContent='Isi nama game dan pilih file atau tempel kodenya.';return}
+await ready;const mt=meta();games.push({n,h,d:mt.desc,c:mt.cat,i:mt.icon,s:mt.shots,ii:mt.iconimg});const ok=await keep();$('n').value=$('c').value=$('f').value=$('gd').value=$('gi').value='';shots=[];iconImg='';$('gii').value='';$('giprev').hidden=true;$('gprev').textContent='';draw();
+$('msg').textContent=ok?'Game tersimpan. Lihat di Beranda.':'Game masuk Beranda, tapi belum tersimpan permanen. Kode: '+why};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(o=>{o.classList.toggle('on',o===b);$(o.dataset.v).hidden=o!==b});if(b.dataset.v==='home'){view='';draw();loadOfficial()}if(b.dataset.v==='chat')chatHome()});
+
+$('find').onclick=()=>{const q=$('q');q.hidden=!q.hidden;if(q.hidden){q.value='';draw()}else q.focus()};
+$('friend').onclick=()=>{go('opt');show('friend')};
+let taps=0,timer;document.querySelector('.brand img').onclick=()=>{clearTimeout(timer);timer=setTimeout(()=>taps=0,1500);if(++taps===5){taps=0;document.querySelector('[data-v="add"]').click()}};
+$('nm').value=get('name','');$('nm').oninput=e=>set('name',e.target.value);$('nm').onchange=()=>{if(get('acct',null))api('/me',{method:'PUT',body:{name:$('nm').value}}).catch(()=>{})};
+const TEXT={
+group:['Aturan komunitas Kreaverse:','1. Bersikap baik dan saling menghargai.','2. Buat game yang aman untuk semua umur.','3. Jangan menjiplak karya orang lain.','Game komunitas dibuat pemain lain. Laporkan kalau ada yang tidak pantas.'],
+mail:['Kabar dari Kreaverse:','Kamu bisa menandai game favorit dengan tombol ☆.','Menu Lanjut Main menampilkan game yang terakhir dimainkan.','Untuk mengobrol dengan teman, buka tab Chat.'],
+help:['Gamenya hilang? Data tersimpan di HP ini saja, jadi simpan juga file aslinya.','Game tidak jalan? Pastikan semuanya ada dalam satu file HTML.','Jangan bagikan kata sandi, alamat, atau nomor HP.','Hanya tambahkan kode dari orang yang kamu percaya. Kalau ada yang membuatmu tidak nyaman, ceritakan ke orang tua atau orang dewasa yang kamu percaya.'],
+learn:['Cara membuat game pertamamu:','1. Salin kode di bawah ke file bernama game.html.','2. Ubah tulisan atau warnanya.','3. Tambahkan ke Kreaverse.']};
+const SAMPLE='<body style="text-align:center;font:32px sans-serif;background:#fff">\n<h1>Skor: <span id="s">0</span></h1>\n<button style="font-size:40px" onclick="s.textContent=+s.textContent+1">Ketuk!</button>\n</body>';
+const defApi=()=>location.hostname.endsWith('.up.railway.app')?'':'https://kreaverse-serverzip-production.up.railway.app';
+let API=String(get('api','')||defApi()).replace(/\/+$/,'');
+const go=v=>document.querySelector('[data-v="'+v+'"]').click();
+async function api(p,o={}){const a=get('acct',null),h={};if(o.body)h['Content-Type']='application/json';if(o.admin)h['X-Admin-Token']=o.admin;if(a&&a.token)h.Authorization='Bearer '+a.token;let r;
+try{r=await fetch(API+'/api'+p,{method:o.method||'GET',headers:h,body:o.body&&JSON.stringify(o.body)})}catch(e){throw new Error(/^https?:/.test(location.protocol)||API?'Tidak bisa terhubung ke server.':'Isi alamat server di Pengaturan › Alamat server.')}
+const j=await r.json().catch(()=>({}));if(r.status===401&&a){localStorage.removeItem('acct');needLogin()}if(!r.ok)throw new Error(j.error||'Server bermasalah ('+r.status+').');return j}
+async function acct(){const a=get('acct',null);if(!a)throw new Error('Masuk dulu lewat Pengaturan › Teman.');return a}
+function gate(d,again){if(get('acct',null))return true;
+d.append(el('p','','Masuk atau daftar untuk memakai fitur online. Tanpa email. Jangan pakai nama asli, dan jangan pakai kata sandi yang sama dengan akun lain.'));
+const u=el('input'),p=el('input'),msg=el('p'),inn=el('button','go','Masuk'),reg=el('button','','Daftar akun baru');
+u.placeholder='Nama pengguna (huruf kecil, angka, _)';u.maxLength=20;u.setAttribute('autocapitalize','none');u.setAttribute('autocomplete','username');u.setAttribute('aria-label','Nama pengguna');
+p.type='password';p.placeholder='Kata sandi (min. 6 karakter)';p.setAttribute('autocomplete','current-password');p.setAttribute('aria-label','Kata sandi');
+const run=path=>async()=>{inn.disabled=reg.disabled=true;try{const a=await api(path,{method:'POST',body:{username:u.value,password:p.value}});set('acct',a);$('nm').value=a.name;set('name',a.name);again()}catch(e){msg.textContent=e.message;inn.disabled=reg.disabled=false}};
+inn.onclick=run('/login');reg.onclick=run('/register');p.onkeydown=e=>{if(e.key==='Enter')inn.click()};d.append(u,p,inn,' ',reg,msg);return false}
+function showW(id){['w0','w1','w2'].forEach(k=>$(k).hidden=k!==id)}
+function needLogin(){$('welcome').hidden=false;showW('w0')}
+async function doAuth(path,u,p,err,btn){btn.disabled=true;err.textContent='';try{const a=await api(path,{method:'POST',body:{username:u,password:p}});set('acct',a);$('nm').value=a.name;set('name',a.name);$('welcome').hidden=true;go('home');loadOfficial()}catch(e){err.textContent=e.message}btn.disabled=false}
+const ageOf=v=>{const b=new Date(v),n=new Date();if(isNaN(b)||b>n)return -1;let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a};
+{const E=['🎮','🚀','🧩','🏎️','🐉','🎯','👾','🌈','⚽','🧱','🦄','🛸','🎲','🏰'],C=['#7fd4e8','#8b6cf0','#6fcf6a','#ff9f8f','#ffcf3f','#ff6fb1'],bg=$('wbg');
+E.forEach((e,i)=>{const t=el('div','wt',e),s=64+Math.random()*60,d=20+Math.random()*24,a=C[i%C.length],b=C[(i+2)%C.length];
+t.style.cssText='left:'+(Math.random()*92)+'%;width:'+s+'px;height:'+s+'px;font-size:'+s*.5+'px;background:linear-gradient(135deg,'+a+','+b+');animation-duration:'+d+'s;animation-delay:-'+(Math.random()*d)+'s;--r:'+(Math.random()*40-20)+'deg';bg.append(t)})}
+$('wlogo').src=document.querySelector('.brand img').src;$('wb').max=new Date().toISOString().slice(0,10);
+$('wnew').onclick=()=>showW('w1');$('wsign').onclick=()=>showW('w2');document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showW('w0'));
+$('wb').onchange=()=>{$('wparent').hidden=!(ageOf($('wb').value)>=0&&ageOf($('wb').value)<13)};
+$('wgo1').onclick=()=>{const e=$('we1'),age=ageOf($('wb').value);if(age<0){e.textContent='Isi tanggal lahir dengan benar.';return}if(age<13&&!$('wpc').checked){e.textContent='Minta izin orang tua atau wali dulu, lalu centang kotaknya.';return}doAuth('/register',$('wu1').value,$('wp1').value,e,$('wgo1'))};
+$('wgo2').onclick=()=>doAuth('/login',$('wu2').value,$('wp2').value,$('we2'),$('wgo2'));
+$('wp1').onkeydown=e=>{if(e.key==='Enter')$('wgo1').click()};$('wp2').onkeydown=e=>{if(e.key==='Enter')$('wgo2').click()};
+const imgUrl=(k,o,i=0)=>API+'/api/'+k+'/'+o.id+'/img/'+i+'?v='+(o.ts||0);
+const icoUrl=(k,o)=>API+'/api/'+k+'/'+o.id+'/icon?v='+(o.ts||0);
+const shotsOf=(k,o)=>Array.from({length:o.n||0},(_,i)=>imgUrl(k,o,i));
+const fmtDate=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+function openDetail(o){const d=$('detail'),h=$('dhero'),b=$('dbody');h.textContent='';b.textContent='';
+h.style.backgroundImage=o.shots[0]?'url("'+o.shots[0]+'")':'none';h.style.background=o.shots[0]?'':'linear-gradient(135deg,#8b6cf0,#4ce1ff)';if(o.shots[0])h.style.backgroundImage='url("'+o.shots[0]+'")';
+if(!o.shots[0]){if(o.ico)h.style.backgroundImage='url("'+o.ico+'")';else h.append(o.icon||'🎮')}
+if(o.ico){const im=el('img','dico');im.src=o.ico;im.alt='Ikon game';h.append(im)}
+const back=el('button','','✕');back.setAttribute('aria-label','Tutup');back.onclick=()=>{d.hidden=true};h.append(back);
+const t1=el('h1','',o.title);if(o.ico)t1.style.marginTop='42px';b.append(t1);const bd=el('div','badges');[o.badge,o.cat,o.by&&'oleh '+o.by,o.plays!=null&&'▶ '+o.plays+' kali dimainkan',o.ts&&fmtDate(o.ts)].filter(Boolean).forEach(x=>bd.append(el('span','',x)));b.append(bd);
+const go1=el('button','go big','▶ Main');go1.onclick=async()=>{go1.textContent='Memuat...';try{$('fr').srcdoc=await o.html();$('play').hidden=false;o.onplay&&o.onplay()}catch(e){go1.textContent=e.message;setTimeout(()=>go1.textContent='▶ Main',2500);return}go1.textContent='▶ Main'};b.append(go1);
+b.append(el('h2','','Tentang game ini'),el('p','',o.desc||'Belum ada deskripsi.'));
+if(o.shots.length){b.append(el('h2','','Preview'));const sh=el('div','shots');o.shots.forEach(u=>{const im=el('img');im.src=u;im.alt='Preview game';sh.append(im)});b.append(sh)}
+(o.actions||[]).forEach(([t,fn])=>{const x=el('button','big',t);x.onclick=()=>fn(x);b.append(x)});d.hidden=false;d.scrollTop=0}
+const localInfo=a=>({title:a.n,desc:a.d,cat:a.c,icon:a.i,ico:a.ii||'',shots:a.s||[],badge:'Koleksiku',html:async()=>a.h,onplay:()=>{a.t=Date.now();keep()},actions:[[a.fav?'★ Favorit':'☆ Favorit',x=>{a.fav=!a.fav;keep();draw();x.textContent=a.fav?'★ Favorit':'☆ Favorit'}]]});
+const saveCopy=async(x,info,html)=>{try{const code=await html();await ready;const ii=info.ico?await urlToData(info.ico).catch(()=>''):'',s=await Promise.all((info.shots||[]).map(u=>urlToData(u).catch(()=>'')));games.push({n:info.title,h:code,d:info.desc,c:info.cat,i:info.icon,ii,s:s.filter(Boolean)});await keep();draw();x.textContent='✓ Tersimpan di koleksi'}catch(e){x.textContent=e.message}};
+const officialInfo=o=>{const i={title:o.name,desc:o.descr,cat:o.cat,icon:o.icon,ico:o.hi?icoUrl('official',o):'',shots:shotsOf('official',o),badge:'⭐ Resmi',by:'Kreaverse',plays:o.plays,ts:o.ts,html:async()=>(await api('/official/'+o.id)).html,onplay:()=>api('/official/'+o.id+'/play',{method:'POST'}).catch(()=>{})};i.actions=[['Simpan ke koleksi',x=>saveCopy(x,i,i.html)]];return i};
+const communityInfo=(g,saveBtn)=>{const i={title:g.name,desc:g.descr,cat:g.cat,icon:g.icon,ico:g.hi?icoUrl('community',g):'',shots:shotsOf('community',g),badge:'Komunitas',by:g.author,plays:g.plays,ts:g.ts,html:async()=>(await api('/community/'+g.id)).html,onplay:()=>api('/community/'+g.id+'/play',{method:'POST'}).catch(()=>{})};i.actions=[['Simpan ke koleksi',x=>saveCopy(x,i,i.html)]];return i};
+async function shrink(f){const url=URL.createObjectURL(f);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const w=Math.min(640,im.width),h=Math.max(1,Math.round(im.height*w/im.width)),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);return cv.toDataURL('image/jpeg',.75)}finally{URL.revokeObjectURL(url)}}
+async function shrinkSq(f,n){const url=URL.createObjectURL(f);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const s=Math.min(im.width,im.height),cv=document.createElement('canvas');cv.width=cv.height=n;cv.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,n,n);const w=cv.toDataURL('image/webp',.85);return w.startsWith('data:image/webp')?w:cv.toDataURL('image/png')}finally{URL.revokeObjectURL(url)}}
+const urlToData=async u=>{const b=await (await fetch(u)).blob();return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})};
+let shots=[],iconImg='';const meta=()=>({desc:$('gd').value.trim(),cat:$('gc').value,icon:[...$('gi').value.trim()].slice(0,2).join(''),shots,iconimg:iconImg});
+$('gii').onchange=async e=>{iconImg='';const f=e.target.files[0],p=$('giprev');p.hidden=true;if(!f)return;try{iconImg=await shrinkSq(f,256);p.src=iconImg;p.hidden=false}catch(x){}};
+$('gs').onchange=async e=>{shots=[];const bx=$('gprev');bx.textContent='';for(const f of [...e.target.files].slice(0,3)){try{const u=await shrink(f);shots.push(u);const im=el('img');im.src=u;im.style.height='64px';bx.append(im)}catch(x){}}};
+const tap=(b,t,fn)=>{const o=b.textContent;b.onclick=()=>{if(b.textContent===o){b.textContent=t;return}b.textContent=o;fn()}};
+let stamp=0,cst=0,poll=null;
+const stopPoll=()=>{clearInterval(poll);poll=null};
+async function chatHome(){stopPoll();const my=++cst,box=$('cbox');box.textContent='';
+if(!gate(box,chatHome)){box.prepend(el('p','','Chat hanya bisa dengan temanmu.'));return}
+box.append(el('p','','Memuat...'));
+try{const f=await api('/friends');if(my!==cst)return;box.textContent='';
+if(!f.friends.length){box.append(el('p','','Belum ada teman untuk diajak chat.'));const b=el('button','go','Tambah teman');b.onclick=()=>{go('opt');show('friend')};box.append(b);return}
+box.append(el('p','','Pilih teman:'));
+f.friends.forEach(u=>{const b=el('button','m','👤 '+u.name+(u.unread?'  • '+u.unread+' baru':''));b.onclick=()=>openChat(u);box.append(b)})}catch(e){if(my===cst){box.textContent=e.message}}}
+async function openChat(u){stopPoll();const my=++cst,box=$('cbox');box.textContent='';
+const back=el('button','','← Kembali'),log=el('div','log'),inp=el('input'),snd=el('button','go','Kirim'),err=el('p');
+inp.placeholder='Tulis pesan...';inp.maxLength=200;inp.setAttribute('aria-label','Pesan');back.onclick=chatHome;
+box.append(back,el('h2','','Chat dengan '+u.name),log,inp,snd,err);let last=0,busy=false;
+const load=async()=>{if(busy)return;busy=true;try{const r=await api('/chat/'+u.id+'?after='+last);if(my!==cst)return;r.msgs.forEach(m=>{last=Math.max(last,m.id);log.append(el('div','bub'+(m.mine?' me':''),m.text))});if(r.msgs.length)log.scrollTop=log.scrollHeight;err.textContent=''}catch(e){if(my===cst)err.textContent=e.message}finally{busy=false}};
+const post=async()=>{const t=inp.value.trim();if(!t)return;inp.value='';try{await api('/chat/'+u.id,{method:'POST',body:{text:t}});await load()}catch(e){err.textContent=e.message;inp.value=t}};
+snd.onclick=post;inp.onkeydown=e=>{if(e.key==='Enter')post()};await load();
+poll=setInterval(()=>{if(!$('chat').hidden&&!document.hidden)load()},3000)}
+const ON={
+async friend(d){if(!gate(d,()=>show('friend')))return;const me=get('acct');const f=await api('/friends');
+const code=el('p','','Kode temanmu: '+me.code);code.style.fontSize='22px';d.append(code,el('p','','Bagikan kode ini hanya ke orang yang kamu kenal. Kalian bisa chat setelah saling berteman.'));
+const inp=el('input'),add=el('button','go','Tambah'),note=el('p');inp.placeholder='Masukkan kode teman';inp.maxLength=12;inp.setAttribute('aria-label','Kode teman');
+add.onclick=async()=>{try{const r=await api('/friends/request',{method:'POST',body:{code:inp.value}});note.textContent=r.accepted?'Sekarang kamu berteman dengan '+r.name+'!':'Permintaan dikirim ke '+r.name+'.';inp.value='';setTimeout(()=>show('friend'),1000)}catch(e){note.textContent=e.message}};
+d.append(inp,add,note);
+f.incoming.forEach(u=>{const row=el('p','',u.name+' ingin berteman '),ok=el('button','go','Terima'),no=el('button','','Tolak');
+ok.onclick=()=>api('/friends/'+u.id+'/accept',{method:'POST'}).then(()=>show('friend'),e=>note.textContent=e.message);
+no.onclick=()=>api('/friends/'+u.id,{method:'DELETE'}).then(()=>show('friend'),e=>note.textContent=e.message);row.append(ok,' ',no);d.append(row)});
+f.outgoing.forEach(u=>d.append(el('p','','⏳ Menunggu '+u.name)));
+if(!f.friends.length)d.append(el('p','','Belum ada teman.'));
+f.friends.forEach(u=>{const row=el('p','','👤 '+u.name+' '),c=el('button','go','Chat'+(u.unread?' ('+u.unread+')':'')),del=el('button','','Hapus');
+c.onclick=()=>{go('chat');openChat(u)};tap(del,'Yakin hapus?',()=>api('/friends/'+u.id,{method:'DELETE'}).then(()=>show('friend'),e=>note.textContent=e.message));row.append(c,' ',del);d.append(row)})},
+async group(d){TEXT.group.forEach(t=>d.append(el('p','',t)));if(!gate(d,()=>show('group')))return;const r=await api('/community');
+d.append(el('h2','','Game komunitas'));if(!r.games.length)d.append(el('p','','Belum ada game yang dibagikan. Bagikan gamemu dari tombol Bagikan di Beranda.'));
+r.games.forEach(g=>{const c=el('div','g'),play=el('button','go','Main'),save=el('button','','Simpan ke koleksi'),rep=el('button','',g.mine?'Hapus dari komunitas':'Lapor'),h=async()=>(await api('/community/'+g.id)).html;
+play.onclick=async()=>{try{$('fr').srcdoc=await h();$('play').hidden=false;api('/community/'+g.id+'/play',{method:'POST'}).catch(()=>{})}catch(e){play.textContent=e.message}};
+save.onclick=async()=>{try{const code=await h();await ready;games.push({n:g.name,h:code,d:g.descr,c:g.cat,i:g.icon,ii:g.hi?await urlToData(icoUrl('community',g)).catch(()=>''):''});await keep();draw();save.textContent='✓ Tersimpan'}catch(e){save.textContent=e.message}};
+tap(rep,'Yakin?',async()=>{try{await api('/community/'+g.id+(g.mine?'':'/report'),{method:g.mine?'DELETE':'POST'});rep.textContent=g.mine?'Dihapus':'Terima kasih, sudah dilaporkan';rep.disabled=true}catch(e){rep.textContent=e.message}});
+const tt=el('div','t',(g.hi||g.n)?'':(g.icon||'🎮')),ti=el('b','',g.name);tt.style.background='#8b6cf0';if(g.hi||g.n)tt.style.backgroundImage='url("'+(g.hi?icoUrl('community',g):imgUrl('community',g))+'")';tt.onclick=ti.onclick=()=>openDetail(communityInfo(g,save));c.append(tt,ti,el('small','','oleh '+g.author+(g.cat?' • '+g.cat:'')),play,save,rep);d.append(c)})},
+async mail(d){TEXT.mail.forEach(t=>d.append(el('p','',t)));try{const r=await api('/inbox');d.append(el('h2','','Dari Kreaverse'));if(!r.items.length)d.append(el('p','','Belum ada pengumuman.'));r.items.forEach(i=>{d.append(el('b','',i.title));if(i.body)d.append(el('p','',i.body))})}catch(e){d.append(el('p','','('+e.message+')'))}},
+async cloud(d){if(!gate(d,()=>show('cloud')))return;const a=get('acct');
+d.append(el('p','','Masuk sebagai: '+a.username+'. Cadangkan game ke server supaya tidak hilang saat ganti HP atau data browser terhapus.'));const msg=el('p');
+const up=el('button','go','⬆️ Cadangkan sekarang'),down=el('button','','⬇️ Pulihkan dari cadangan'),out=el('button','','Keluar');
+up.onclick=async()=>{try{await ready;const r=await api('/backup',{method:'PUT',body:{games}});msg.textContent=r.count+' game dicadangkan.'}catch(e){msg.textContent=e.message}};
+tap(down,'Yakin? Game di HP ini akan diganti',async()=>{try{const r=await api('/backup');if(!r.games.length)msg.textContent='Belum ada cadangan.';else{games=r.games;await keep();draw();msg.textContent=r.games.length+' game dipulihkan.'}}catch(e){msg.textContent=e.message}});
+tap(out,'Yakin keluar?',async()=>{try{await api('/logout',{method:'POST'})}catch(e){}localStorage.removeItem('acct');needLogin();show('cloud')});
+d.append(up,down,msg,out)},
+async server(d){d.append(el('p','','Alamat server Kreaverse. Kosongkan kalau halaman ini dibuka langsung dari server Kreaverse.'));const i=el('input'),b=el('button','go','Simpan'),m=el('p');i.placeholder='https://nama-app.up.railway.app';i.value=API;
+b.onclick=()=>{API=(i.value.trim()||defApi()).replace(/\/+$/,'');set('api',i.value.trim());m.textContent='Tersimpan.'};d.append(i,b,m)}};
+function show(k){const box=$('info');box.textContent='';document.querySelector('[data-m="'+k+'"]').after(box);const my=++stamp;
+if(ON[k]){box.append(el('p','','Memuat...'));const d=el('div');ON[k](d).then(()=>{if(my===stamp){box.textContent='';box.append(d)}},e=>{if(my===stamp)box.textContent=e.message});return}
+TEXT[k].forEach(t=>box.append(el('p','',t)));
+if(k==='learn'){const code=el('textarea','',SAMPLE);code.rows=7;code.readOnly=true;const go=el('button','go','Coba main');go.onclick=()=>{$('fr').srcdoc=SAMPLE;$('play').hidden=false};box.append(code,go)}}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;if(k==='fav'||k==='last'){document.querySelector('[data-v="home"]').click();view=k;draw()}else show(k)});
+if(!get('acct',null))needLogin();
+draw();loadOfficial();
+</script></body></html>
