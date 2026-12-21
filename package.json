@@ -1,8 +1,0 @@
-{
-  "name": "kreaverse-server",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Server Kreaverse: teman, chat, komunitas, pesan, dan cadangan game. Tanpa dependensi.",
-  "engines": { "node": ">=22.5" },
-  "scripts": { "start": "node --no-warnings kreaverse-v73.js" }
-}
