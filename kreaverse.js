@@ -513,7 +513,8 @@ async function verifyGoogle(cred) {
   if (!c.sub || !em || !(c.email_verified === true || c.email_verified === 'true')) throw bad();
   return { sub: String(c.sub), email: em };
 }
-const G_SECRET = crypto.randomBytes(32);
+// disimpan di folder data, supaya sesi Google tidak hangus saat server restart
+const G_SECRET = (() => { const f = path.join(DATA, 'google.secret'); try { const k = fs.readFileSync(f); if (k.length === 32) return k; } catch {} const k = crypto.randomBytes(32); try { fs.writeFileSync(f, k, { mode: 0o600 }); } catch {} return k; })();
 const gTicket = (sub, email, v) => { const body = Buffer.from(JSON.stringify({ s: sub, e: email, v: v ? 1 : 0, x: Date.now() + 15 * 60e3 })).toString('base64url'); return body + '.' + crypto.createHmac('sha256', G_SECRET).update(body).digest('base64url'); };
 function gTicketRead(t) {
   const p = String(t || '').split('.'); if (p.length !== 2) return null;
@@ -552,7 +553,8 @@ route('POST', /^\/api\/login\/google\/code$/, async (req, res, ctx) => {
 route('POST', /^\/api\/login\/google\/signup$/, async (req, res, ctx) => {
   limit('lgsip:' + ctx.ip, 10, 3600e3);
   const b = await readBody(req), t = gTicketRead(b.ticket);
-  if (!t || (MAIL_KEY && !t.v)) throw new HttpError(400, 'Sesi Google kedaluwarsa. Tekan tombol Google lagi.');
+  if (!t) throw new HttpError(400, 'Sesi Google kedaluwarsa. Tekan tombol Google lagi.');
+  if (MAIL_KEY && !t.v) throw new HttpError(400, 'Kode email belum diverifikasi. Muat ulang halaman, lalu tekan tombol Google lagi.');
   const username = String(b.username ?? '').trim().toLowerCase();
   if (!userOk(username)) throw new HttpError(400, 'Nama pengguna 3-20 karakter: huruf kecil, angka, atau _.');
   if (badName(username) || badName(String(b.name ?? ''))) throw new HttpError(400, 'Nama tidak pantas. Pilih nama lain.');
